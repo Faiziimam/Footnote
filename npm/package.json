@@ -1,7 +1,7 @@
 {
   "name": "footnote-app",
   "version": "0.1.0",
-  "description": "Footnote: a project tracker that keeps itself up to date. Needs Python 3.9+ on the computer; no Python packages to install.",
+  "description": "Footnote: persistent notes and memory for AI coding agents, via MCP. Needs Python 3.9+ on the computer; no Python packages to install.",
   "bin": { "footnote": "bin/footnote.js" },
   "files": ["bin/footnote.js", "vendor/footnote.pyz", "vendor/footnote.pyz.sha256", "README.md", "LICENSE", "NOTICE"],
   "engines": { "node": ">=18" },

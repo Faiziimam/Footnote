@@ -1,8 +1,9 @@
 <h1 align="center">Footnote</h1>
 
-<p align="center"><b>A project tracker that creates and updates itself.</b><br>
-It reads your notes and docs, watches your work (git, or just you saying what happened), and keeps your tracker current in
-Obsidian, Notion, Google Sheets, Excel or a database. Runs on your own computer. No technical knowledge needed.</p>
+<p align="center"><b>Notes for your AI agents.</b><br>
+Your coding agent forgets everything when the session ends. Footnote gives it a notebook that survives: what's done,
+what's next, and what was decided and <i>why</i>, as plain notes you can read and edit too. Works with Claude Code, Cursor,
+Codex, Gemini CLI, Copilot and Windsurf. Runs on your own computer.</p>
 
 <p align="center">
 <a href="https://faiziimam.github.io/Footnote/"><b>Website</b></a> ·
@@ -21,6 +22,15 @@ Obsidian, Notion, Google Sheets, Excel or a database. Runs on your own computer.
 </p>
 
 <p align="center"><a href="https://faiziimam.github.io/Footnote/"><img src="site/img/board.png" alt="Footnote's board for a bakery's online launch, with tasks in Not started, In progress, Blocked and Done columns" width="860"></a></p>
+
+## Why agents need it
+
+- **Next session starts where the last one stopped.** The agent calls `tracker_catchup` and knows what changed, who did what and what's blocked, with no re-explaining.
+- **Decisions don't get lost.** The agent records *why* it chose something (`tracker_record`), so the next agent, or you in three months, doesn't undo it.
+- **One command to connect.** `footnote connect <claude|cursor|codex|gemini|copilot|windsurf>`. See [docs/agents.md](docs/agents.md).
+- **You can read and edit it too.** Change a status in Notion or a spreadsheet and the agent sees it. No account, nothing leaves your computer.
+
+It also works as a project tracker for people with no agent at all: it reads your notes and git history and keeps the tracker current on its own.
 
 ## Who is it for?
 
