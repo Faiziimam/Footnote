@@ -1,8 +1,16 @@
 # Footnote
 
-A project tracker that **creates and updates itself**. It reads your notes and docs, watches your
-work (git, or just you saying what happened), and keeps your tracker current — in Obsidian, Notion,
-Google Sheets, Excel, or a database. No technical knowledge needed.
+**Notes for your AI agents.** Your coding agent forgets everything when the session ends. Footnote gives it a
+notebook that survives: what's done, what's next, what was decided and *why* — as plain Markdown you can read
+(Obsidian, Notion, Sheets, a database), shared by you and every agent you use.
+
+- **Next session starts where the last one stopped.** The agent calls `tracker_catchup` and knows what changed, who did what and what's blocked — no re-explaining your project.
+- **Decisions don't get lost.** The agent writes down *why* it chose something (`tracker_record`), so the next agent (or you, in three months) doesn't undo it.
+- **Works with the agent you already use.** Claude Code, Cursor, Codex, Gemini CLI, Copilot, Windsurf — one command: `footnote connect <tool>`.
+- **You can read and edit it too.** Change a status in Notion or a spreadsheet and the agent sees it. Local-first: no account, nothing leaves your computer.
+
+It also works as a project tracker for people with no agent at all: it reads your notes and git history and keeps
+the tracker current on its own.
 
 ## Start (2 minutes)
 
