@@ -642,8 +642,11 @@ class Alerts(unittest.TestCase):
 class Planning(unittest.TestCase):
     def setUp(self):
         self.d = Path(tempfile.mkdtemp()); git(self.d, "init", "-q", "-b", "main")
+        # Relative to today so these tests do not expire: one task already overdue, one still ahead.
+        today = dt.date.today()
+        self.overdue = (today - dt.timedelta(days=30)).isoformat(); self.ahead = (today + dt.timedelta(days=30)).isoformat()
         (self.d / "PLAN.md").write_text(
-            "# Plan\n- [ ] Design logo due:2026-10-20 ~3d !high\n- [ ] Build pages (due 2026-11-20) ~2w\n- [ ] Launch site\n", encoding="utf-8")
+            f"# Plan\n- [ ] Design logo due:{self.overdue} ~3d !high\n- [ ] Build pages (due {self.ahead}) ~2w\n- [ ] Launch site\n", encoding="utf-8")
         self.tr = Tracker(self.d); self.tr.sync()
 
     def t(self, i): return next(x for x in self.tr.tasks() if x["id"] == i)
@@ -659,8 +662,8 @@ class Planning(unittest.TestCase):
 
     def test_attributes_come_from_the_docs_and_titles_stay_clean(self):
         self.assertEqual(self.t("T-001")["title"], "Design logo")
-        self.assertEqual((self.t("T-001")["due"], self.t("T-001")["estimate"], self.t("T-001")["priority"]), ("2026-10-20", 3, "high"))
-        self.assertEqual((self.t("T-002")["due"], self.t("T-002")["estimate"]), ("2026-11-20", 10))
+        self.assertEqual((self.t("T-001")["due"], self.t("T-001")["estimate"], self.t("T-001")["priority"]), (self.overdue, 3, "high"))
+        self.assertEqual((self.t("T-002")["due"], self.t("T-002")["estimate"]), (self.ahead, 10))
         self.tr.set_field("T-001", "due", "2027-01-01")                # a human edit is never overwritten by the docs
         self.tr.sync()
         self.assertEqual(self.t("T-001")["due"], "2027-01-01")

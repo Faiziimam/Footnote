@@ -10,7 +10,7 @@ concurrency:
 jobs:
   test:
     name: test (${{ matrix.os }}, py${{ matrix.python }})
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.runner || matrix.os }}
     continue-on-error: ${{ matrix.experimental }}      # macOS/Windows are new; failures there are reported but don't block yet
     timeout-minutes: 20
     strategy:
@@ -20,6 +20,9 @@ jobs:
         python: ["3.9", "3.10", "3.11", "3.12", "3.13"]
         experimental: [false]
         include:
+          # setup-python has no Python 3.9 build for Ubuntu 26.04 (what ubuntu-latest now is). Pin the runner image for
+          # this job only; `os` stays "ubuntu-latest" so the job name, and the required status check, do not change.
+          - {os: ubuntu-latest, python: "3.9", runner: ubuntu-24.04}
           - {os: macos-latest, python: "3.12", experimental: true}
           - {os: windows-latest, python: "3.12", experimental: true}
     steps:
